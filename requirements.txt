@@ -1,2 +1,3 @@
-mcxdata
+
+mcx-data
 pandas
