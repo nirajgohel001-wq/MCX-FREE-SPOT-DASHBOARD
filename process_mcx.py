@@ -5,7 +5,12 @@ from pathlib import Path
 
 Path("data").mkdir(exist_ok=True)
 
-commodities = ["GOLD", "SILVER", "CRUDEOIL", "NATURALGAS"]
+commodities = [
+    "CRUDEOILM",
+    "NATGASMINI",
+    "GOLDM",
+    "SILVERM"
+]
 
 all_data = []
 
@@ -14,13 +19,13 @@ for commodity in commodities:
         df = mcx.get_spot_recent(commodity=commodity)
 
         if df is not None and not df.empty:
-            df["requested_commodity"] = commodity
+            df["Requested_Commodity"] = commodity
             df.to_csv(
                 f"data/{commodity.lower()}_spot.csv",
                 index=False
             )
             all_data.append(df)
-            print(f"SUCCESS: {commodity} - {len(df)} rows")
+            print(f"SUCCESS: {commodity}")
         else:
             print(f"NO DATA: {commodity}")
 
@@ -29,8 +34,11 @@ for commodity in commodities:
 
 if all_data:
     combined = pd.concat(all_data, ignore_index=True)
-    combined.to_csv("data/mcx_spot_latest.csv", index=False)
-    print("Combined MCX CSV created")
+    combined.to_csv(
+        "data/mcx_spot_latest.csv",
+        index=False
+    )
+    print("MCX CSV CREATED")
 else:
-    print("No commodity data received")
-  
+    print("NO DATA RECEIVED")
+    
